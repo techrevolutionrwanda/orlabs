@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Sora } from "next/font/google";
+import { GoogleTagManager } from "@next/third-parties/google";
 import "./globals.css";
 
 const sora = Sora({
@@ -22,6 +23,8 @@ const organizationJsonLd = {
   name: "OrLabs Tech Industries",
   url: "https://www.orlabs.co.rw",
   logo: "https://www.orlabs.co.rw/orlabs-logo-pack/orlabs-logo-horizontal-transparent.png",
+  image:
+    "https://www.orlabs.co.rw/orlabs-logo-pack/orlabs-logo-horizontal-transparent.png",
   email: "orlabstech@gmail.com",
   telephone: "+250792778698",
   address: {
@@ -80,6 +83,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         {children}
+        <GoogleTagManager gtmId="GTM-5LRPZ7DT" />
       </body>
     </html>
   );
