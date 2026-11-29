@@ -23,6 +23,8 @@ const organizationJsonLd = {
   name: "OrLabs Tech Industries",
   url: "https://www.orlabs.co.rw",
   logo: "https://www.orlabs.co.rw/orlabs-logo-pack/orlabs-logo-horizontal-transparent.png",
+  image:
+    "https://www.orlabs.co.rw/orlabs-logo-pack/orlabs-logo-horizontal-transparent.png",
   email: "orlabstech@gmail.com",
   telephone: "+250792778698",
   address: {
