@@ -15,6 +15,7 @@ const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
 const suggestions = [
   "What services does OrLabs offer?",
   "Tell me about your AI solutions",
+  "Who is on the OrLabs team?",
   "How can I work with OrLabs?",
 ];
 
@@ -125,34 +126,60 @@ function formatAnswer(content: string): ReactNode[] {
         index++;
       }
 
-      blocks.push(
-        <div key={`t-${blocks.length}`} className={styles.tableWrap}>
-          <table className={styles.answerTable}>
-            {header.length === 2 && (
-              <colgroup>
-                <col style={{ width: "38%" }} />
-                <col style={{ width: "62%" }} />
-              </colgroup>
-            )}
-            <thead>
-              <tr>
-                {header.map((cell, cellIndex) => (
-                  <th key={cellIndex}>{renderInline(cell)}</th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((row, rowIndex) => (
-                <tr key={rowIndex}>
-                  {row.map((cell, cellIndex) => (
-                    <td key={cellIndex}>{renderInline(cell)}</td>
+      const tableKey = `t-${blocks.length}`;
+
+      // Wide tables are unreadable inside a narrow chat bubble: show each
+      // row as a small record card with the header cells as labels instead.
+      if (header.length > 2) {
+        blocks.push(
+          <div key={tableKey} className={styles.tableCards}>
+            {rows.map((row, rowIndex) => (
+              <article key={rowIndex} className={styles.tableCard}>
+                <p className={styles.tableCardTitle}>
+                  {renderInline(row[0] ?? "")}
+                </p>
+                <dl className={styles.tableCardList}>
+                  {header.slice(1).map((label, cellIndex) => (
+                    <div key={cellIndex} className={styles.tableCardRow}>
+                      <dt>{renderInline(label)}</dt>
+                      <dd>{renderInline(row[cellIndex + 1] ?? "")}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </article>
+            ))}
+          </div>,
+        );
+      } else {
+        blocks.push(
+          <div key={tableKey} className={styles.tableWrap}>
+            <table className={styles.answerTable}>
+              {header.length === 2 && (
+                <colgroup>
+                  <col style={{ width: "38%" }} />
+                  <col style={{ width: "62%" }} />
+                </colgroup>
+              )}
+              <thead>
+                <tr>
+                  {header.map((cell, cellIndex) => (
+                    <th key={cellIndex}>{renderInline(cell)}</th>
                   ))}
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>,
-      );
+              </thead>
+              <tbody>
+                {rows.map((row, rowIndex) => (
+                  <tr key={rowIndex}>
+                    {row.map((cell, cellIndex) => (
+                      <td key={cellIndex}>{renderInline(cell)}</td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>,
+        );
+      }
       continue;
     }
 
